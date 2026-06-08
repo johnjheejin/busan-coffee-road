@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>부산 커피 로드 (Busan Coffee Road) - Premium Coffee Curator</title>
+  <meta name="description" content="부산의 스페셜티 커피 가이드, 맞춤형 취향 매칭, 브루잉 타이머 및 스페셜티 커피 저널을 제공하는 파워 유저를 위한 공간입니다.">
+  
+  <!-- Font Setup -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Material Symbols -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+  <div class="glow-container">
+    <div class="glow-orb" id="orb-1"></div>
+    <div class="glow-orb" id="orb-2"></div>
+  </div>
+
+  <!-- App Container -->
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo-area">
+        <span class="material-symbols-outlined logo-icon">coffee_maker</span>
+        <div class="logo-text">
+          <h1>Busan Coffee Road</h1>
+          <p>For Specialty Lovers</p>
+        </div>
+      </div>
+      
+      <nav class="nav-menu">
+        <button class="nav-item active" id="btn-map" onclick="switchTab('map')">
+          <span class="material-symbols-outlined">map</span>
+          <span>커피 로드맵</span>
+        </button>
+        <button class="nav-item" id="btn-timer" onclick="switchTab('timer')">
+          <span class="material-symbols-outlined">timer</span>
+          <span>브루잉 타이머</span>
+        </button>
+        <button class="nav-item" id="btn-quiz" onclick="switchTab('quiz')">
+          <span class="material-symbols-outlined">psychology</span>
+          <span>커피 취향 매칭</span>
+        </button>
+        <button class="nav-item" id="btn-journal" onclick="switchTab('journal')">
+          <span class="material-symbols-outlined">menu_book</span>
+          <span>커피 저널</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-badge">
+          <span class="material-symbols-outlined badge-icon">local_cafe</span>
+          <div class="user-info">
+            <span class="user-name">Busan Power User</span>
+            <span class="user-level">Master Brewer</span>
+          </div>
+        </div>
+        <button class="theme-toggle" id="theme-toggle-btn" aria-label="테마 변경">
+          <span class="material-symbols-outlined" id="theme-icon">light_mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="welcome-msg">
+          <h2>안녕하세요, 커피 파워유저님! ☕</h2>
+          <p>부산의 바다 향기와 깊은 스페셜티 커피의 세계를 탐험해 보세요.</p>
+        </div>
+        <div class="quick-stats">
+          <div class="stat-card">
+            <span class="stat-label">기록한 저널</span>
+            <span class="stat-value" id="stats-journal-count">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">선호 원두</span>
+            <span class="stat-value" id="stats-pref-origin">에티오피아</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Hero Banner -->
+      <div class="hero-banner">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <span class="hero-badge">Specialty Curation</span>
+          <h2>부산 오션뷰 & 프리미엄 로스터리 탐험</h2>
+          <p>전포동 골목의 로스터리 카페부터 영도 바다 전망의 스페셜티 성지까지, 당신만의 최적화된 커피 프로필을 매칭하고 테이스팅 저널을 남겨보세요.</p>
+        </div>
+      </div>
+
+      <!-- TAB: COFFEE MAP -->
+      <section class="tab-content active" id="tab-map">
+        <div class="section-header">
+          <h3><span class="highlight">Busan Coffee Map</span> 부산 커피 스폿 큐레이션</h3>
+          <p>지역별 독특한 로스팅과 분위기를 자랑하는 부산의 스페셜티 카페 가이드</p>
+        </div>
+        
+        <!-- Filter Controls -->
+        <div class="filter-bar">
+          <button class="filter-btn active" onclick="filterCafes('all')">전체</button>
+          <button class="filter-btn" onclick="filterCafes('jeonpo')">전포동</button>
+          <button class="filter-btn" onclick="filterCafes('yeongdo')">영도</button>
+          <button class="filter-btn" onclick="filterCafes('gwangalli')">광안리/해운대</button>
+          <button class="filter-btn" onclick="filterCafes('etc')">기타 지역</button>
+        </div>
+
+        <!-- Grid of cafes -->
+        <div class="cafe-grid" id="cafe-grid-container">
+          <!-- Dynamically populated via JS -->
+        </div>
+      </section>
+
+      <!-- TAB: BREWING TIMER -->
+      <section class="tab-content" id="tab-timer">
+        <div class="section-header">
+          <h3><span class="highlight">Brewing Companion</span> 스마트 브루잉 타이머</h3>
+          <p>완벽한 한 잔의 푸어오버(Drip)를 위한 시각적 뜸들이기 및 추출 타이머</p>
+        </div>
+
+        <div class="timer-layout">
+          <!-- Timer Circle and Controls -->
+          <div class="timer-card">
+            <div class="timer-visual-wrapper">
+              <svg class="progress-ring" width="280" height="280">
+                <circle class="progress-ring-circle-bg" stroke="var(--bg-card)" stroke-width="12" fill="transparent" r="120" cx="140" cy="140" />
+                <circle class="progress-ring-circle" id="timer-progress" stroke="var(--primary-glow)" stroke-width="12" stroke-dasharray="753.98" stroke-dashoffset="753.98" stroke-linecap="round" fill="transparent" r="120" cx="140" cy="140" />
+              </svg>
+              <div class="timer-display">
+                <span class="timer-phase" id="timer-phase-name">대기 중</span>
+                <span class="timer-time" id="timer-time-val">00:00</span>
+                <span class="timer-target" id="timer-target-water">준비: 300g</span>
+              </div>
+            </div>
+            
+            <div class="timer-controls">
+              <button class="timer-btn-action" id="timer-start-btn">
+                <span class="material-symbols-outlined">play_arrow</span> 시작
+              </button>
+              <button class="timer-btn-action reset" id="timer-reset-btn" disabled>
+                <span class="material-symbols-outlined">restart_alt</span> 리셋
+              </button>
+            </div>
+          </div>
+
+          <!-- Brewing Steps Guide -->
+          <div class="brew-guide-card">
+            <h4>☕ 3단 푸어오버 가이드 (원두 20g / 물 300g)</h4>
+            <div class="guide-steps">
+              <div class="guide-step active" id="step-0">
+                <span class="step-num">1</span>
+                <div class="step-info">
+                  <h5>뜸들이기 (Blooming)</h5>
+                  <p>40g의 물을 부어 원두 안의 가스를 방출시킵니다. (40초)</p>
+                </div>
+              </div>
+              <div class="guide-step" id="step-1">
+                <span class="step-num">2</span>
+                <div class="step-info">
+                  <h5>1차 추출 (1st Pour)</h5>
+                  <p>중심에서 외곽으로 원을 그리며 120g의 물을 붓습니다. (~1분 20초)</p>
+                </div>
+              </div>
+              <div class="guide-step" id="step-2">
+                <span class="step-num">3</span>
+                <div class="step-info">
+                  <h5>2차 추출 (2nd Pour)</h5>
+                  <p>나머지 140g의 물을 빠르게 부어 커피 추출을 완료합니다. (~2분 10초)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: COFFEE QUIZ -->
+      <section class="tab-content" id="tab-quiz">
+        <div class="section-header">
+          <h3><span class="highlight">Coffee Taste Matcher</span> 나의 부산 커피 성향 테스트</h3>
+          <p>4가지 간단한 선택을 통해 나의 커피 취향에 알맞은 부산 스페셜티 카페와 드립 레시피를 매칭합니다.</p>
+        </div>
+
+        <div class="quiz-container" id="quiz-box">
+          <!-- Card with Quiz Questions -->
+          <div class="quiz-card" id="quiz-card-element">
+            <div class="quiz-progress-bar">
+              <div class="quiz-progress-fill" id="quiz-progress-indicator" style="width: 25%;"></div>
+            </div>
+            
+            <div class="quiz-question-box">
+              <span class="question-num" id="quiz-q-num">Q1. Extraction Method</span>
+              <h4 id="quiz-question-text">주로 선호하는 커피 추출 방식은 무엇인가요?</h4>
+              
+              <div class="quiz-options" id="quiz-options-container">
+                <!-- Options populated dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Quiz Result Panel (Hidden by default) -->
+          <div class="quiz-result-card hidden" id="quiz-result-panel">
+            <div class="result-header">
+              <span class="material-symbols-outlined result-icon">workspace_premium</span>
+              <h4>당신의 커피 성향은:</h4>
+              <h3 id="result-profile-title">싱글 오리진 약배전 탐험가</h3>
+            </div>
+            
+            <p id="result-description" class="result-desc">과일 향미와 화사한 산미의 에티오피아, 케냐 드립 커피를 사랑하시는군요!</p>
+            
+            <div class="result-matches">
+              <div class="match-item">
+                <h5>📍 추천 부산 카페</h5>
+                <p id="result-cafe-name">베르크 로스터스 (Jeonpo)</p>
+              </div>
+              <div class="match-item">
+                <h5>🧪 추천 드립 포뮬라</h5>
+                <p id="result-drip-formula">원두 18g | 물 온도 93℃ | 하리오 V60 추출 (2분 00초)</p>
+              </div>
+            </div>
+
+            <button class="restart-quiz-btn" onclick="resetQuiz()">다시 테스트하기</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: COFFEE JOURNAL -->
+      <section class="tab-content" id="tab-journal">
+        <div class="section-header">
+          <h3><span class="highlight">My Coffee Journal</span> 나만의 스페셜티 커피 아카이브</h3>
+          <p>부산에서 마신 특별한 커피의 원두 원산지, 맛의 특징, 만족도를 꼼꼼히 로깅해 보세요.</p>
+        </div>
+
+        <div class="journal-layout">
+          <!-- Journal Add Form -->
+          <div class="journal-form-card">
+            <h4>✍️ 새 커피 저널 작성</h4>
+            <form id="journal-form" onsubmit="saveJournal(event)">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="journal-title">카페명 / 브랜드</label>
+                  <input type="text" id="journal-title" placeholder="예: 모모스커피 온천장본점" required>
+                </div>
+                <div class="form-group">
+                  <label for="journal-bean">원두명 / 싱글 오리진</label>
+                  <input type="text" id="journal-bean" placeholder="예: 에티오피아 게이샤 내추럴" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="journal-brew">추출 방식</label>
+                  <select id="journal-brew">
+                    <option value="Filter">필터 / 핸드드립</option>
+                    <option value="Espresso">에스프레소 / 아메리카노</option>
+                    <option value="Latte">밀크 베리에이션</option>
+                    <option value="ColdBrew">콜드브루</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="journal-roasting">로스팅 레벨</label>
+                  <select id="journal-roasting">
+                    <option value="Light">약배전 (Light)</option>
+                    <option value="Medium">중배전 (Medium)</option>
+                    <option value="Dark">강배전 (Dark)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Tasting Sliders -->
+              <div class="tasting-sliders">
+                <h5>테이스팅 프로필</h5>
+                
+                <div class="slider-group">
+                  <div class="slider-labels">
+                    <span>산미 (Acidity)</span>
+                    <span id="val-acidity">3</span>
+                  </div>
+                  <input type="range" id="slider-acidity" min="1" max="5" value="3" oninput="updateSliderVal('acidity')">
+                </div>
+
+                <div class="slider-group">
+                  <div class="slider-labels">
+                    <span>단맛 (Sweetness)</span>
+                    <span id="val-sweetness">3</span>
+                  </div>
+                  <input type="range" id="slider-sweetness" min="1" max="5" value="3" oninput="updateSliderVal('sweetness')">
+                </div>
+
+                <div class="slider-group">
+                  <div class="slider-labels">
+                    <span>바디감 (Body)</span>
+                    <span id="val-body">3</span>
+                  </div>
+                  <input type="range" id="slider-body" min="1" max="5" value="3" oninput="updateSliderVal('body')">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="journal-notes">메모 / 테이스팅 노트</label>
+                <textarea id="journal-notes" rows="3" placeholder="자스민 향이 풍부하고 청량한 감귤류의 산미가 매력적임..."></textarea>
+              </div>
+
+              <button type="submit" class="submit-journal-btn">저널 저장하기</button>
+            </form>
+          </div>
+
+          <!-- Journal List -->
+          <div class="journal-list-wrapper">
+            <h4>📖 저장된 테이스팅 노트</h4>
+            <div class="journal-grid" id="journal-container">
+              <!-- Dynamically populated via JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
